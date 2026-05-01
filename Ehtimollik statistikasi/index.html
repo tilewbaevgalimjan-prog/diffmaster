@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatMaster Calculator | Cyberpunk Edition</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glitch-bg"></div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class='bx bx-hive bx-spin-hover'></i>
+                <span>StatMaster</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="probability">
+                    <i class='bx bx-dice-5'></i> <span>Ehtimollik</span>
+                </a>
+                <a href="#" class="nav-item" data-target="combinatorics">
+                    <i class='bx bx-grid'></i> <span>Kombinatorika</span>
+                </a>
+                <a href="#" class="nav-item" data-target="statistics">
+                    <i class='bx bx-bar-chart-alt-2'></i> <span>Statistika</span>
+                </a>
+                <a href="#" class="nav-item" data-target="distributions">
+                    <i class='bx bx-line-chart'></i> <span>Taqsimotlar</span>
+                </a>
+                <a href="#" class="nav-item" data-target="hypothesis">
+                    <i class='bx bx-test-tube'></i> <span>Gipoteza</span>
+                </a>
+                <a href="#" class="nav-item" data-target="theory">
+                    <i class='bx bx-book-reader'></i> <span>O'quv & Test</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>v1.0.0 // AI-Free Engine</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <button id="mobile-menu-btn" class="icon-btn"><i class='bx bx-menu'></i></button>
+                <h1 id="page-title" class="glitch-text" data-text="Ehtimollik Kalkulyatori">Ehtimollik Kalkulyatori</h1>
+                <div class="header-decor"></div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- PROBABILITY SECTION -->
+                <section id="probability" class="app-section active">
+                    <div class="grid-container">
+                        <!-- Classic Probability -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-target-lock icon-cyan'></i>
+                                <h2>Klassik Ehtimollik</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Qulay holatlar soni (m)</label>
+                                    <input type="number" id="prob-m" placeholder="Masalan: 3">
+                                </div>
+                                <div class="input-group">
+                                    <label>Jami holatlar soni (n)</label>
+                                    <input type="number" id="prob-n" placeholder="Masalan: 6">
+                                </div>
+                                <button class="neon-btn cyan-btn" onclick="calcClassicProb()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Conditional Probability -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-git-branch icon-magenta'></i>
+                                <h2>Shartli Ehtimollik</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>P(A∩B) kesishish ehtimolligi</label>
+                                    <input type="number" step="0.01" id="prob-ab" placeholder="0.0 dan 1.0 gacha">
+                                </div>
+                                <div class="input-group">
+                                    <label>P(B) yoki P(A) shart ehtimolligi</label>
+                                    <input type="number" step="0.01" id="prob-b" placeholder="0.0 dan 1.0 gacha">
+                                </div>
+                                <button class="neon-btn magenta-btn" onclick="calcCondProb()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bayes Theorem -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-intersect icon-yellow'></i>
+                                <h2>Bayes Formulasi</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>P(A) gipoteza ehtimoli</label>
+                                    <input type="number" step="0.01" id="bayes-pa" placeholder="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label>P(B|A) faraz shartida nishon ehtimoli</label>
+                                    <input type="number" step="0.01" id="bayes-pba" placeholder="0.8">
+                                </div>
+                                <div class="input-group">
+                                    <label>P(B) to'liq ehtimollik</label>
+                                    <input type="number" step="0.01" id="bayes-pb" placeholder="0.5">
+                                </div>
+                                <button class="neon-btn yellow-btn" onclick="calcBayes()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Independent Events -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-exclude icon-purple'></i>
+                                <h2>Mustaqil Hodisalar</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>P(A) ehtimollik</label>
+                                    <input type="number" step="0.01" id="ind-pa" placeholder="0.4">
+                                </div>
+                                <div class="input-group">
+                                    <label>P(B) ehtimollik</label>
+                                    <input type="number" step="0.01" id="ind-pb" placeholder="0.5">
+                                </div>
+                                <button class="neon-btn purple-btn" onclick="calcIndependent()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COMBINATORICS SECTION -->
+                <section id="combinatorics" class="app-section">
+                    <div class="grid-container">
+                        <!-- Factorial -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-math icon-cyan'></i>
+                                <h2>Faktorial (n!)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>n sonini kiriting</label>
+                                    <input type="number" id="comb-n-fact" placeholder="Masalan: 5" min="0">
+                                </div>
+                                <button class="neon-btn cyan-btn" onclick="calcFactorialFn()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Permutation -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-shuffle icon-magenta'></i>
+                                <h2>Permutatsiya (O'rinlashtirish) P(n,r)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Jami miqdor (n)</label>
+                                    <input type="number" id="perm-n" placeholder="n" min="0">
+                                </div>
+                                <div class="input-group">
+                                    <label>Tanlanmalar miqdori (r)</label>
+                                    <input type="number" id="perm-r" placeholder="r" min="0">
+                                </div>
+                                <button class="neon-btn magenta-btn" onclick="calcPermutation()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Combination -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-group icon-yellow'></i>
+                                <h2>Kombinatsiya (Guruhlash) C(n,r)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Jami miqdor (n)</label>
+                                    <input type="number" id="comb-n" placeholder="n" min="0">
+                                </div>
+                                <div class="input-group">
+                                    <label>Tanlanmalar miqdori (r)</label>
+                                    <input type="number" id="comb-r" placeholder="r" min="0">
+                                </div>
+                                <button class="neon-btn yellow-btn" onclick="calcCombination()">
+                                    <span>Hisoblash</span><i class='bx bx-right-arrow-alt'></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STATISTICS SECTION -->
+                <section id="statistics" class="app-section">
+                    <div class="glass-card full-width">
+                        <div class="card-header">
+                            <i class='bx bx-bar-chart-square icon-cyan'></i>
+                            <h2>Descriptive Statistics (Ta'riflovchi statistika)</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <label>Ma'lumotlar to'plamini (Population/Sample) vergul bilan ajratib kiriting:</label>
+                                <textarea id="stat-data" rows="4" placeholder="Masalan: 12, 15, 12, 18, 20, 22, 15, 12"></textarea>
+                            </div>
+                            <div class="radio-group">
+                                <label class="radio-container">Tanlanma (Sample)
+                                    <input type="radio" checked="checked" name="stat-type" value="sample">
+                                    <span class="checkmark"></span>
+                                </label>
+                                <label class="radio-container">Populyatsiya (Population)
+                                    <input type="radio" name="stat-type" value="population">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <button class="neon-btn cyan-btn" onclick="calcStatistics()">
+                                <span>Keng qamrovli tahlil</span><i class='bx bx-bar-chart'></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DISTRIBUTIONS SECTION -->
+                <section id="distributions" class="app-section">
+                    <div class="grid-container">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-coin-stack icon-cyan'></i>
+                                <h2>Binomial Taqsimot</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Tajribalar soni (n)</label>
+                                    <input type="number" id="bin-n" placeholder="10">
+                                </div>
+                                <div class="input-group">
+                                    <label>Muvaffaqiyat ehtimoli (p)</label>
+                                    <input type="number" step="0.01" id="bin-p" placeholder="0.5">
+                                </div>
+                                <div class="input-group">
+                                    <label>Izlanayotgan k qiymat (ixtiyoriy)</label>
+                                    <input type="number" id="bin-k" placeholder="5">
+                                </div>
+                                <button class="neon-btn cyan-btn" onclick="calcBinomial()">Chizish va Hisoblash</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-network-chart icon-magenta'></i>
+                                <h2>Poisson Taqsimoti</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>O'rtacha sodir bo'lish λ (Lambda)</label>
+                                    <input type="number" step="0.1" id="poi-lambda" placeholder="3">
+                                </div>
+                                <div class="input-group">
+                                    <label>Izlanayotgan k qiymat (ixtiyoriy)</label>
+                                    <input type="number" id="poi-k" placeholder="2">
+                                </div>
+                                <button class="neon-btn magenta-btn" onclick="calcPoisson()">Chizish va Hisoblash</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card full-width chart-wrapper mt-4">
+                        <canvas id="distChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- HYPOTHESIS TESTING SECTION -->
+                <section id="hypothesis" class="app-section">
+                    <div class="grid-container">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <i class='bx bx-target-lock icon-cyan'></i>
+                                <h2>Z-Test (Katta tanlanma n > 30)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Tanlama o'rtachasi (X̄)</label>
+                                    <input type="number" step="0.01" id="z-xbar">
+                                </div>
+                                <div class="input-group">
+                                    <label>Populyatsiya o'rtachasi (μ0)</label>
+                                    <input type="number" step="0.01" id="z-mu">
+                                </div>
+                                <div class="input-group">
+                                    <label>Populyatsiya standart og'ishi (σ)</label>
+                                    <input type="number" step="0.01" id="z-sigma">
+                                </div>
+                                <div class="input-group">
+                                    <label>Tanlama hajmi (n)</label>
+                                    <input type="number" id="z-n">
+                                </div>
+                                <div class="input-group">
+                                    <label>Ahamiyatlilik darajasi (α)</label>
+                                    <select id="z-alpha" class="cyber-select">
+                                        <option value="0.05">0.05 (95% ishonch)</option>
+                                        <option value="0.01">0.01 (99% ishonch)</option>
+                                        <option value="0.10">0.10 (90% ishonch)</option>
+                                    </select>
+                                </div>
+                                <button class="neon-btn cyan-btn" onclick="calcZTest()">Z-Test Bajarish</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                           <div class="card-header">
+                                <i class='bx bx-vial icon-yellow'></i>
+                                <h2>T-Test (Kichik tanlanma n < 30)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Tanlama o'rtachasi (X̄)</label>
+                                    <input type="number" step="0.01" id="t-xbar">
+                                </div>
+                                <div class="input-group">
+                                    <label>Populyatsiya o'rtachasi (μ0)</label>
+                                    <input type="number" step="0.01" id="t-mu">
+                                </div>
+                                <div class="input-group">
+                                    <label>Tanlama standart og'ishi (s)</label>
+                                    <input type="number" step="0.01" id="t-s">
+                                </div>
+                                <div class="input-group">
+                                    <label>Tanlama hajmi (n)</label>
+                                    <input type="number" id="t-n">
+                                </div>
+                                <div class="input-group">
+                                    <label>Ahamiyatlilik darajasi (α)</label>
+                                    <select id="t-alpha" class="cyber-select">
+                                        <option value="0.05">0.05 (95% ishonch)</option>
+                                        <option value="0.01">0.01 (99% ishonch)</option>
+                                        <option value="0.10">0.10 (90% ishonch)</option>
+                                    </select>
+                                </div>
+                                <button class="neon-btn yellow-btn" onclick="calcTTest()">T-Test Bajarish</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- THEORY & QUIZ SECTION -->
+                <section id="theory" class="app-section">
+                    <div class="glass-card full-width mb-4">
+                        <div class="card-header">
+                            <i class='bx bx-book-open icon-purple'></i>
+                            <h2>Formula Ma'lumotnomasi</h2>
+                        </div>
+                        <div class="card-body accordion-container">
+                            <div class="accordion">
+                                <button class="accordion-btn">Ehtimollik Asoslari <i class='bx bx-chevron-down'></i></button>
+                                <div class="accordion-content">
+                                    <div class="formula-box">
+                                        <h4>Klassik Ehtimollik</h4>
+                                        <code>P(A) = m / n</code>
+                                        <p>m = A hodisa uchun qulay hollar soni.<br>n = jami teng imkoniyatli hollar soni.</p>
+                                    </div>
+                                    <div class="formula-box">
+                                        <h4>Shartli Ehtimollik</h4>
+                                        <code>P(A|B) = P(A ∩ B) / P(B)</code>
+                                        <p>B hodisa ro'y bergani ma'lum bo'lganda, A ning ehtimolligi.</p>
+                                    </div>
+                                    <div class="formula-box">
+                                        <h4>Mustaqil Hodisalar</h4>
+                                        <code>P(A ∩ B) = P(A) × P(B)</code>
+                                        <p>Birining ro'y berishi ikkinchisining ehtimolligiga ta'sir qilmaydi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion">
+                                <button class="accordion-btn">Kombinatorika <i class='bx bx-chevron-down'></i></button>
+                                <div class="accordion-content">
+                                    <div class="formula-box">
+                                        <h4>Faktorial</h4>
+                                        <code>n! = n × (n-1) × ... × 1</code>
+                                    </div>
+                                    <div class="formula-box">
+                                        <h4>O'rinlashtirish (Permutation)</h4>
+                                        <code>P(n, r) = n! / (n - r)!</code>
+                                        <p>Tartibi muhim bo'lgan tanlamalar soni.</p>
+                                    </div>
+                                    <div class="formula-box">
+                                        <h4>Guruhlash (Combination)</h4>
+                                        <code>C(n, r) = n! / (r! × (n - r)!)</code>
+                                        <p>Tartibi muhim bo'lmagan tanlamalar soni.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card full-width">
+                        <div class="card-header">
+                            <i class='bx bx-joystick icon-cyan'></i>
+                            <h2>Bilimni Sinash: Mini-Test</h2>
+                        </div>
+                        <div class="card-body" id="quiz-app">
+                            <div class="quiz-info">
+                                <span id="quiz-progress">Savol 1 / 5</span>
+                                <span id="quiz-score">Natija: 0</span>
+                            </div>
+                            <h3 id="quiz-question" class="mt-4 mb-4">...</h3>
+                            <div id="quiz-options" class="quiz-options-grid">
+                                <!-- Options injected via JS -->
+                            </div>
+                            <button id="quiz-next-btn" class="neon-btn cyan-btn mt-4" style="display: none;" onclick="nextQuizQuestion()">Keyingi Savol <i class='bx bx-right-arrow-alt'></i></button>
+                            <button id="quiz-restart-btn" class="neon-btn magenta-btn mt-4" style="display: none;" onclick="initQuiz()">Qaytadan Boshlash <i class='bx bx-refresh'></i></button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RESULT MODAL -->
+            <div id="result-modal" class="modal">
+                <div class="modal-dialog glass-card cyber-border">
+                    <div class="modal-header">
+                        <h2><i class='bx bx-check-shield icon-cyan'></i> Natija va Yechim</h2>
+                        <button class="close-modal"><i class='bx bx-x'></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="solution-content" class="solution-box">
+                            <!-- Injected JS Content -->
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="neon-btn outline-btn" onclick="copySolution()">
+                            <i class='bx bx-copy'></i> Nusxa Olish
+                        </button>
+                        <button class="neon-btn cyan-btn close-modal-btn">
+                            Yopish
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATION TOAST -->
+            <div id="toast" class="toast">Nusxa olindi!</div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
